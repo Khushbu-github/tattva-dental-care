@@ -425,7 +425,7 @@ export default function Hero({ onDetailsClick }) {
         position: 'relative', zIndex: 2,
         borderTop: '1px solid rgba(255,255,255,0.06)',
         background: 'rgba(255,255,255,0.03)', backdropFilter: 'blur(10px)',
-        padding: '20px 48px',
+        padding: '20px 24px',
         ...fly(0.5),
       }}>
         <div style={{ maxWidth: '1300px', margin: '0 auto', display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '20px', alignItems: 'center' }}>
@@ -474,8 +474,18 @@ export default function Hero({ onDetailsClick }) {
         @keyframes tickIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         @keyframes shimmerBtn { 0%{transform:translateX(-100%)} 100%{transform:translateX(200%)} }
         @media (max-width: 900px) {
-          .hero-main { flex-direction: column !important; padding: 90px 24px 40px !important; gap: 40px !important; }
-          .hero-right { min-height: 320px !important; width: 100% !important; }
+          .hero-main { flex-direction: column !important; padding: 80px 16px 40px !important; gap: 32px !important; }
+          .hero-right { min-height: 300px !important; width: 100% !important; display: flex !important; justify-content: center !important; }
+        }
+        @media (max-width: 480px) {
+          .hero-main { padding: 72px 16px 32px !important; gap: 24px !important; }
+          .hero-right { min-height: 260px !important; }
+        }
+        @media (max-width: 768px) {
+          .hero-stats { padding: 20px 16px !important; }
+          .hero-stats-inner { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
+          .hero-stats-cta { align-self: stretch !important; justify-content: center !important; }
+          .hero-stats-loc { border-left: none !important; padding-left: 0 !important; border-top: 1px solid rgba(255,255,255,0.08) !important; padding-top: 12px !important; width: 100% !important; }
         }
       `}</style>
     </section>
