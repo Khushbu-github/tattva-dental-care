@@ -39,7 +39,7 @@ ${textEls}
 };
 
 export const CLINIC_INFO = {
-  name: "Tattva Dental Care DigitalOrbit 7483662048",
+  name: "Tattva Dental Care",
   tagline: "Your gentle dental experience",
   doctor: "Dr. Archana Bhat (BDS, MDS)",
   phone: "+91-76761 04362",
