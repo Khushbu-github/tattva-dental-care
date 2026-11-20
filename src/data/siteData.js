@@ -39,7 +39,7 @@ ${textEls}
 };
 
 export const CLINIC_INFO = {
-  name: "Tattva Dental Care",
+  name: "Tattva Dental Care DigitalOrbit 7483662048",
   tagline: "Your gentle dental experience",
   doctor: "Dr. Archana Bhat (BDS, MDS)",
   phone: "+91-76761 04362",
@@ -48,7 +48,7 @@ export const CLINIC_INFO = {
   address: "#521, Tattva Dental Care, 2nd floor, 12th main road, padmanabhnagar , Bangalore, India, Karnataka",
   workingHours: "Mon – Sun: 10:30 AM – 09:00 PM",
   qrCodeUrl: "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://tattvadentalcare.in",
-  designer: "SlashMonk",
+  designer: "Khushbu",
   copyrightYear: 2025,
 };
 
