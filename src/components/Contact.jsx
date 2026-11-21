@@ -85,13 +85,6 @@ export default function Contact() {
               If you're looking for any of our treatments, please contact us and we will get back to you shortly.
             </p>
 
-            {/* QR */}
-            <div style={{ marginBottom: '28px' }}>
-              <img src={CLINIC_INFO.qrCodeUrl} alt="QR Code" style={{ width: '130px', height: '130px', border: '3px solid #F39C12', borderRadius: '12px', padding: '4px' }}
-                onError={e => { e.target.style.display = 'none'; }} />
-              <p style={{ color: '#94A3B8', fontSize: '11px', marginTop: '8px' }}>Scan to visit our website</p>
-            </div>
-
             {/* Detail rows */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {[

@@ -46,8 +46,11 @@ export default function Navbar({ activePage, setActivePage }) {
               <Logo size={scrolled ? 52 : 60} />
             </div>
             <div style={{ textAlign:'left', display:'none' }} className="sm-show">
-              <div style={{ fontSize:'11px', fontWeight:800, color:'#E67E22', textTransform:'uppercase', letterSpacing:'2px', lineHeight:1 }}>Tattva Dental Care</div>
-              <div style={{ fontSize:'11px', color:'#64748b', marginTop:'2px' }}>Padmanabhanagar, Bangalore</div>
+              <div style={{ fontSize:'13px', fontWeight:900, color:'#E67E22', textTransform:'uppercase', letterSpacing:'2.5px', lineHeight:1.1 }}>Tattva Dental Care</div>
+              <div style={{ display:'flex', alignItems:'center', gap:'4px', marginTop:'3px' }}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2" width="10" height="10"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                <div style={{ fontSize:'10.5px', color:'#94a3b8', fontWeight:500, letterSpacing:'0.3px' }}>Padmanabhanagar, Bangalore</div>
+              </div>
             </div>
           </button>
 

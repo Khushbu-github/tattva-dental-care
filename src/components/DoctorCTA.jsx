@@ -1,4 +1,6 @@
 // DoctorCTA: Orange background with doctor photo at top, text + button below
+import doctorImg from '../assets/doctor.png';
+
 export default function DoctorCTA({ setActivePage }) {
   return (
     <section style={{ backgroundColor: '#E8A020' }} className="relative overflow-hidden">
@@ -9,14 +11,10 @@ export default function DoctorCTA({ setActivePage }) {
           style={{ width: '200px', height: '260px', borderRadius: '50% 50% 0 0' }}
         >
           <img
-            src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=520&fit=crop&crop=top&auto=format&q=80"
-            alt="Dr. Archana Bhat"
+            src={doctorImg}
+            alt="Dr. Archana Bhat — Dentist at Tattva Dental Care"
             className="w-full h-full object-cover object-top"
-            onError={e => {
-              e.target.onerror = null;
-              // Fallback to a different doctor image
-              e.target.src = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=520&fit=crop&crop=top&auto=format&q=80';
-            }}
+            loading="lazy"
           />
         </div>
       </div>
