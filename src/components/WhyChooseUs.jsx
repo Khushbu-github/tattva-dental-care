@@ -26,7 +26,7 @@ function Card({ id, Icon, title, text, delay }) {
 
   return (
     <div ref={ref} className="reveal"
-      style={{ transitionDelay: delay, background: 'white', borderRadius: '20px', padding: '36px 28px', textAlign: 'center', boxShadow: '0 2px 20px rgba(15,23,42,0.06)', border: '1px solid rgba(15,23,42,0.05)', transition: 'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease', cursor: 'default' }}
+      style={{ transitionDelay: delay, background: 'white', borderRadius: '20px', padding: '28px 24px', textAlign: 'center', boxShadow: '0 2px 20px rgba(15,23,42,0.06)', border: '1px solid rgba(15,23,42,0.05)', transition: 'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease', cursor: 'default' }}
       onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-8px)'; e.currentTarget.style.boxShadow = '0 20px 48px rgba(15,23,42,0.12)'; e.currentTarget.style.borderColor = 'rgba(230,126,34,0.25)'; }}
       onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 20px rgba(15,23,42,0.06)'; e.currentTarget.style.borderColor = 'rgba(15,23,42,0.05)'; }}
     >
@@ -41,17 +41,27 @@ function Card({ id, Icon, title, text, delay }) {
 
 export default function WhyChooseUs() {
   return (
-    <section style={{ background: '#F8FAFC', padding: '96px 24px' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <div className="reveal text-center" style={{ marginBottom: '56px' }}>
+    <section style={{ background: '#F8FAFC', padding: '72px 24px' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <div className="reveal text-center" style={{ marginBottom: '44px' }}>
           <p style={{ color: '#E67E22', fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '10px' }}>REASONS TO CHOOSE US</p>
           <h2 style={{ color: '#0F172A', fontSize: 'clamp(1.8rem,4vw,2.6rem)', fontWeight: 900, marginBottom: '12px' }}>Why Choose Tattva Dental?</h2>
           <div style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', margin: '0 auto' }} />
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px,1fr))', gap: '24px' }}>
+        <div className="why-grid">
           {WHY.map((w, i) => <Card key={w.id} {...w} delay={`${i * 0.08}s`} />)}
         </div>
       </div>
+      <style>{`
+        .why-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+        @media (max-width: 900px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 540px) { .why-grid { grid-template-columns: 1fr; justify-items: center; } }
+        @media (max-width: 540px) { .why-grid > * { width: 100%; max-width: 340px; } }
+      `}</style>
     </section>
   );
 }
