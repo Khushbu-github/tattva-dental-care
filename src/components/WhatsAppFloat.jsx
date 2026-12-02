@@ -16,7 +16,7 @@ export default function WhatsAppFloat() {
   return (
     <>
       {/* WhatsApp FAB */}
-      <div style={{ position: 'fixed', bottom: '90px', right: '24px', zIndex: 8000 }}>
+      <div className="wa-fab-wrap" style={{ position: 'fixed', bottom: '90px', right: '24px', zIndex: 8000 }}>
         {showTooltip && (
           <div style={{
             position: 'absolute', right: '62px', top: '50%', transform: 'translateY(-50%)',
@@ -75,6 +75,7 @@ export default function WhatsAppFloat() {
 
       <style>{`
         @media (min-width: 768px) { .mobile-sticky-bar { display: none !important; } }
+        @media (max-width: 767px) { .wa-fab-wrap { bottom: 78px !important; right: 16px !important; } }
       `}</style>
     </>
   );

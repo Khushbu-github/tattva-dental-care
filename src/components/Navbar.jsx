@@ -38,18 +38,18 @@ export default function Navbar({ activePage, setActivePage }) {
         }}
         className="nav-glass"
       >
-        <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 24px', display:'flex', alignItems:'center', justifyContent:'space-between', height: scrolled ? '64px' : '76px', transition:'height 0.3s ease' }}>
+        <div className="nav-inner" style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 24px', display:'flex', alignItems:'center', justifyContent:'space-between', height: scrolled ? '64px' : '76px', transition:'height 0.3s ease' }}>
           
           {/* Logo */}
-          <button onClick={() => go('home')} style={{ display:'flex', alignItems:'center', gap:'10px', background:'none', border:'none', cursor:'pointer' }}>
-            <div style={{ transition:'transform 0.3s ease', transform: scrolled ? 'scale(0.9)' : 'scale(1)' }}>
+          <button onClick={() => go('home')} style={{ display:'flex', alignItems:'center', gap:'10px', background:'none', border:'none', cursor:'pointer', minWidth:0 }}>
+            <div className="nav-logo-wrap" style={{ transition:'transform 0.3s ease', transform: scrolled ? 'scale(0.9)' : 'scale(1)', flexShrink:0 }}>
               <Logo size={scrolled ? 52 : 60} />
             </div>
-            <div style={{ textAlign:'left', display:'none' }} className="sm-show">
-              <div style={{ fontSize:'13px', fontWeight:900, color:'#E67E22', textTransform:'uppercase', letterSpacing:'2.5px', lineHeight:1.1 }}>Tattva Dental Care</div>
+            <div style={{ textAlign:'left', display:'none', minWidth:0 }} className="sm-show">
+              <div className="nav-brand-title" style={{ fontSize:'13px', fontWeight:900, color:'#E67E22', textTransform:'uppercase', letterSpacing:'2.5px', lineHeight:1.1 }}>Tattva Dental Care</div>
               <div style={{ display:'flex', alignItems:'center', gap:'4px', marginTop:'3px' }}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2" width="10" height="10"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-                <div style={{ fontSize:'10.5px', color:'#94a3b8', fontWeight:500, letterSpacing:'0.3px' }}>Padmanabhanagar, Bangalore</div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2" width="10" height="10" style={{ flexShrink:0 }}><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                <div className="nav-brand-sub" style={{ fontSize:'10.5px', color:'#94a3b8', fontWeight:500, letterSpacing:'0.3px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>Padmanabhanagar, Bangalore</div>
               </div>
             </div>
           </button>
@@ -126,6 +126,12 @@ export default function Navbar({ activePage, setActivePage }) {
         .sm-show { display: block !important; }
         @media (max-width: 1023px) { .desktop-nav { display: none !important; } .mobile-nav { display: flex !important; } }
         @media (min-width: 1024px) { .desktop-nav { display: flex !important; } .mobile-nav { display: none !important; } }
+        @media (max-width: 480px) {
+          .nav-inner { padding: 0 14px !important; }
+          .nav-logo-wrap { transform: scale(0.82) !important; transform-origin: left center; }
+          .nav-brand-title { font-size: 11px !important; letter-spacing: 1.4px !important; }
+          .nav-brand-sub { font-size: 9.5px !important; }
+        }
       `}</style>
     </>
   );

@@ -25,11 +25,11 @@ export default function GalleryPage() {
   return (
     <>
       <PageBanner title="Our Gallery" breadcrumb="Home › Gallery" />
-      <section style={{ background: '#F8FAFC', padding: '72px 24px' }}>
+      <section className="gallery-section" style={{ background: '#F8FAFC', padding: '72px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
           {/* Grid */}
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'24px' }}>
+          <div className="gallery-grid">
             {items.map((item, idx) => (
               <div key={idx}
                 style={{ borderRadius:'16px', overflow:'hidden', position:'relative', cursor:'pointer', background:'#1E293B', boxShadow:'0 2px 16px rgba(15,23,42,0.1)', transition:'transform 0.3s ease, box-shadow 0.3s ease' }}
@@ -40,6 +40,7 @@ export default function GalleryPage() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
                   style={{ width:'100%', height:'280px', objectFit:'cover', display:'block', transition:'transform 0.5s ease' }}
                   onError={e => { e.target.onerror=null; e.target.src=`https://placehold.co/400x200/1E293B/E67E22?text=${encodeURIComponent(item.category)}`; }}
                   onMouseEnter={e => { e.target.style.transform='scale(1.07)'; }}
@@ -63,6 +64,21 @@ export default function GalleryPage() {
             ))}
           </div>
         </div>
+        <style>{`
+          .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+          }
+          @media (max-width: 900px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+          }
+          @media (max-width: 600px) {
+            .gallery-section { padding: 56px 16px !important; }
+            .gallery-grid { grid-template-columns: 1fr; justify-items: center; }
+            .gallery-grid > * { width: 100%; max-width: 400px; }
+          }
+        `}</style>
       </section>
 
       {/* Lightbox */}

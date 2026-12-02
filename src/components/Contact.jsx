@@ -75,26 +75,26 @@ export default function Contact() {
       </div>
 
       {/* Main 2-col */}
-      <div style={{ background: 'white', padding: '72px 24px' }}>
-        <div style={{ maxWidth: '1140px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '56px', alignItems: 'start' }}>
+      <div className="contact-main" style={{ background: 'white', padding: '72px 24px' }}>
+        <div className="contact-grid" style={{ maxWidth: '1140px', margin: '0 auto', alignItems: 'start' }}>
 
           {/* Left — location info */}
-          <div>
+          <div className="contact-info">
             <h3 style={{ color: '#0F172A', fontSize: '1.5rem', fontWeight: 800, marginBottom: '10px' }}>Find Us Here</h3>
             <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.7, marginBottom: '28px' }}>
               If you're looking for any of our treatments, please contact us and we will get back to you shortly.
             </p>
 
             {/* Detail rows */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div className="contact-details" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {[
                 { label: 'Location', val: CLINIC_INFO.address },
                 { label: 'Phone', val: CLINIC_INFO.phone, href: `tel:${CLINIC_INFO.phoneRaw}` },
                 { label: 'Email', val: CLINIC_INFO.email, href: `mailto:${CLINIC_INFO.email}` },
                 { label: 'Hours', val: CLINIC_INFO.workingHours },
               ].map(d => (
-                <div key={d.label} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                  <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#E67E22', marginTop: '6px', flexShrink: 0 }} />
+                <div key={d.label} className="contact-detail-row" style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <div className="contact-dot" style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#E67E22', marginTop: '6px', flexShrink: 0 }} />
                   <div>
                     <span style={{ fontWeight: 700, color: '#0F172A', fontSize: '13px' }}>{d.label}: </span>
                     {d.href
@@ -107,7 +107,7 @@ export default function Contact() {
           </div>
 
           {/* Right — multi-step form */}
-          <div style={{ background: '#F8FAFC', borderRadius: '24px', padding: '36px', boxShadow: '0 4px 32px rgba(15,23,42,0.07)', border: '1px solid rgba(15,23,42,0.06)' }}>
+          <div className="contact-form-card" style={{ background: '#F8FAFC', borderRadius: '24px', padding: '36px', boxShadow: '0 4px 32px rgba(15,23,42,0.07)', border: '1px solid rgba(15,23,42,0.06)', width: '100%' }}>
             {done ? (
               <div style={{ textAlign: 'center', padding: '32px 0' }}>
                 <div style={{ width: '72px', height: '72px', background: 'linear-gradient(135deg,#22c55e,#16a34a)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', animation: 'scaleIn 0.4s ease' }}>
@@ -198,10 +198,10 @@ export default function Contact() {
       </div>
 
       {/* Orange contact tiles */}
-      <div style={{ background: 'linear-gradient(135deg,#E67E22,#F39C12)', padding: '56px 24px' }}>
-        <div style={{ maxWidth: '1140px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '32px' }}>
+      <div className="contact-tiles-section" style={{ background: 'linear-gradient(135deg,#E67E22,#F39C12)', padding: '56px 24px' }}>
+        <div className="contact-tiles-grid" style={{ maxWidth: '1140px', margin: '0 auto' }}>
           {tiles.map(t => (
-            <div key={t.label} style={{ textAlign: 'center' }}>
+            <div key={t.label} style={{ textAlign: 'center', width: '100%', maxWidth: '280px' }}>
               <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(0,0,0,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
                 {t.icon}
               </div>
@@ -213,6 +213,33 @@ export default function Contact() {
           ))}
         </div>
       </div>
+      <style>{`
+        .contact-grid {
+          display: grid;
+          grid-template-columns: 1fr 1.15fr;
+          gap: 56px;
+        }
+        .contact-tiles-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 32px;
+          justify-items: center;
+        }
+        @media (max-width: 900px) {
+          .contact-grid { grid-template-columns: 1fr; gap: 36px; justify-items: center; }
+          .contact-info { text-align: center; width: 100%; max-width: 520px; }
+          .contact-detail-row { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 4px !important; }
+          .contact-dot { margin-top: 0 !important; }
+          .contact-form-card { max-width: 520px; }
+          .contact-tiles-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+          .contact-main { padding: 52px 16px !important; }
+          .contact-form-card { padding: 26px 18px !important; text-align: center; }
+          .contact-tiles-section { padding: 44px 16px !important; }
+          .contact-tiles-grid { grid-template-columns: 1fr; gap: 28px; }
+        }
+      `}</style>
     </section>
   );
 }

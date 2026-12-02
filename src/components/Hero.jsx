@@ -109,7 +109,7 @@ export default function Hero({ onDetailsClick }) {
       }} className="hero-main">
 
         {/* ══ LEFT COLUMN ══ */}
-        <div style={{ flex: '1 1 52%', display: 'flex', flexDirection: 'column', gap: '0' }}>
+        <div className="hero-left" style={{ flex: '1 1 52%', display: 'flex', flexDirection: 'column', gap: '0' }}>
 
           {/* Top badge */}
           <div style={{ marginBottom: '24px', ...fly(0) }}>
@@ -148,7 +148,7 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           {/* Animated services ticker */}
-          <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', gap: '12px', ...fly(0.2) }}>
+          <div className="hero-ticker" style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', ...fly(0.2) }}>
             <span style={{ color: 'rgba(255,255,255,0.35)', fontSize: '13px', fontWeight: 500, flexShrink: 0 }}>Specialising in</span>
             <div style={{
               background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
@@ -167,7 +167,7 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           {/* Description */}
-          <p style={{
+          <p className="hero-desc" style={{
             color: 'rgba(255,255,255,0.5)', fontSize: 'clamp(0.9rem,1.8vw,1rem)',
             lineHeight: 1.9, maxWidth: '460px', marginBottom: '40px',
             ...fly(0.28),
@@ -177,7 +177,7 @@ export default function Hero({ onDetailsClick }) {
           </p>
 
           {/* CTA Buttons */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginBottom: '56px', ...fly(0.36) }}>
+          <div className="hero-ctas" style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginBottom: '56px', ...fly(0.36) }}>
             <a
               href={`https://wa.me/917676104362?text=${encodeURIComponent("Hi, I'd like to book an appointment at Tattva Dental Care")}`}
               target="_blank" rel="noopener noreferrer"
@@ -238,7 +238,7 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           {/* Social proof row */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap', ...fly(0.44) }}>
+          <div className="hero-proof" style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap', ...fly(0.44) }}>
             <div style={{ display: 'flex' }}>
               {['E67E22', '14B8A6', '6366F1', '0F172A'].map((c, i) => (
                 <div key={c} style={{
@@ -282,8 +282,8 @@ export default function Hero({ onDetailsClick }) {
           }} />
 
           {/* Rotating ring 1 */}
-          <div style={{
-            position: 'absolute', width: '360px', height: '360px', borderRadius: '50%',
+          <div className="hero-ring-1" style={{
+            position: 'absolute', width: 'min(360px, 78vw)', height: 'min(360px, 78vw)', borderRadius: '50%',
             border: '1px solid rgba(230,126,34,0.12)', zIndex: 0,
             animation: 'spinRing 25s linear infinite',
           }}>
@@ -291,8 +291,8 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           {/* Rotating ring 2 */}
-          <div style={{
-            position: 'absolute', width: '480px', height: '480px', borderRadius: '50%',
+          <div className="hero-ring-2" style={{
+            position: 'absolute', width: 'min(480px, 92vw)', height: 'min(480px, 92vw)', borderRadius: '50%',
             border: '1px dashed rgba(255,255,255,0.05)', zIndex: 0,
             animation: 'spinRing 40s linear infinite reverse',
           }}>
@@ -348,7 +348,7 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           {/* Card: Google */}
-          <div style={{
+          <div className="hero-float-card hero-float-google" style={{
             position: 'absolute', top: '8%', left: '-5%', zIndex: 5,
             background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)',
             border: '1px solid rgba(255,255,255,0.1)', borderRadius: '20px',
@@ -374,7 +374,7 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           {/* Card: Doctor */}
-          <div style={{
+          <div className="hero-float-card hero-float-doctor" style={{
             position: 'absolute', bottom: '20%', left: '-8%', zIndex: 5,
             background: 'linear-gradient(135deg, #E67E22 0%, #F39C12 100%)',
             borderRadius: '20px', padding: '14px 20px',
@@ -391,7 +391,7 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           {/* Card: Pain-free */}
-          <div style={{
+          <div className="hero-float-card hero-float-painless" style={{
             position: 'absolute', top: '35%', right: '-8%', zIndex: 5,
             background: 'rgba(20,184,166,0.1)', backdropFilter: 'blur(20px)',
             border: '1px solid rgba(20,184,166,0.3)', borderRadius: '20px',
@@ -405,7 +405,7 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           {/* Card: patients badge */}
-          <div style={{
+          <div className="hero-float-card hero-float-patients" style={{
             position: 'absolute', bottom: '5%', right: '5%', zIndex: 5,
             background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)',
             border: '1px solid rgba(255,255,255,0.1)', borderRadius: '100px',
@@ -421,26 +421,28 @@ export default function Hero({ onDetailsClick }) {
       </div>
 
       {/* ── STATS BAR ── */}
-      <div style={{
+      <div className="hero-stats" style={{
         position: 'relative', zIndex: 2,
         borderTop: '1px solid rgba(255,255,255,0.06)',
         background: 'rgba(255,255,255,0.03)', backdropFilter: 'blur(10px)',
         padding: '20px 24px',
         ...fly(0.5),
       }}>
-        <div style={{ maxWidth: '1300px', margin: '0 auto', display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '20px', alignItems: 'center' }}>
-          {STATS.map((s) => (
-            <div key={s.label} style={{ textAlign: 'center', padding: '0 20px' }}>
-              <div style={{ fontSize: 'clamp(1.5rem,3vw,2.2rem)', fontWeight: 900, background: 'linear-gradient(135deg,#F39C12,#E67E22)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1 }}>
-                {s.value}
+        <div className="hero-stats-inner" style={{ maxWidth: '1300px', margin: '0 auto', display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '20px', alignItems: 'center' }}>
+          <div className="hero-stats-grid" style={{ display: 'contents' }}>
+            {STATS.map((s) => (
+              <div key={s.label} style={{ textAlign: 'center', padding: '0 20px' }}>
+                <div style={{ fontSize: 'clamp(1.5rem,3vw,2.2rem)', fontWeight: 900, background: 'linear-gradient(135deg,#F39C12,#E67E22)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1 }}>
+                  {s.value}
+                </div>
+                <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '11px', marginTop: '3px', fontWeight: 500, lineHeight: 1.3 }}>
+                  {s.label}<br/><span style={{ color: 'rgba(255,255,255,0.3)' }}>{s.sub}</span>
+                </div>
               </div>
-              <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '11px', marginTop: '3px', fontWeight: 500, lineHeight: 1.3 }}>
-                {s.label}<br/><span style={{ color: 'rgba(255,255,255,0.3)' }}>{s.sub}</span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderLeft: '1px solid rgba(255,255,255,0.08)', paddingLeft: '28px' }}>
+          <div className="hero-stats-loc" style={{ display: 'flex', alignItems: 'center', gap: '8px', borderLeft: '1px solid rgba(255,255,255,0.08)', paddingLeft: '28px' }}>
             <span style={{ fontSize: '16px' }}>📍</span>
             <div>
               <div style={{ color: 'rgba(255,255,255,0.65)', fontSize: '12px', fontWeight: 600 }}>Padmanabhanagar, Bangalore</div>
@@ -449,6 +451,7 @@ export default function Hero({ onDetailsClick }) {
           </div>
 
           <a
+            className="hero-stats-cta"
             href={`https://wa.me/917676104362?text=${encodeURIComponent("Hi, I'd like to book a free consultation at Tattva Dental Care")}`}
             target="_blank" rel="noopener noreferrer"
             style={{
@@ -474,18 +477,34 @@ export default function Hero({ onDetailsClick }) {
         @keyframes tickIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         @keyframes shimmerBtn { 0%{transform:translateX(-100%)} 100%{transform:translateX(200%)} }
         @media (max-width: 900px) {
-          .hero-main { flex-direction: column !important; padding: 80px 16px 40px !important; gap: 32px !important; }
-          .hero-right { min-height: 300px !important; width: 100% !important; display: flex !important; justify-content: center !important; }
-        }
-        @media (max-width: 480px) {
-          .hero-main { padding: 72px 16px 32px !important; gap: 24px !important; }
-          .hero-right { min-height: 260px !important; }
+          .hero-main { flex-direction: column !important; padding: 64px 20px 40px !important; gap: 36px !important; }
+          .hero-left { align-items: center !important; text-align: center !important; width: 100% !important; }
+          .hero-ticker { justify-content: center !important; }
+          .hero-desc { margin-left: auto !important; margin-right: auto !important; margin-bottom: 28px !important; }
+          .hero-ctas { justify-content: center !important; margin-bottom: 32px !important; }
+          .hero-proof { justify-content: center !important; }
+          .hero-right { min-height: 360px !important; width: 100% !important; display: flex !important; justify-content: center !important; }
+          .hero-float-google { left: 2% !important; top: 4% !important; }
+          .hero-float-doctor { left: 2% !important; bottom: 16% !important; }
+          .hero-float-painless { right: 2% !important; top: 30% !important; }
+          .hero-float-patients { right: 4% !important; bottom: 2% !important; }
         }
         @media (max-width: 768px) {
           .hero-stats { padding: 20px 16px !important; }
-          .hero-stats-inner { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
-          .hero-stats-cta { align-self: stretch !important; justify-content: center !important; }
-          .hero-stats-loc { border-left: none !important; padding-left: 0 !important; border-top: 1px solid rgba(255,255,255,0.08) !important; padding-top: 12px !important; width: 100% !important; }
+          .hero-stats-inner { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 18px !important; }
+          .hero-stats-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; width: 100% !important; max-width: 340px !important; }
+          .hero-stats-grid > div { padding: 4px 8px !important; }
+          .hero-stats-loc { border-left: none !important; padding-left: 0 !important; border-top: 1px solid rgba(255,255,255,0.08) !important; padding-top: 14px !important; width: 100% !important; justify-content: center !important; text-align: center !important; }
+          .hero-stats-cta { align-self: center !important; justify-content: center !important; }
+        }
+        @media (max-width: 480px) {
+          .hero-main { padding: 48px 16px 32px !important; gap: 28px !important; }
+          .hero-right { min-height: 320px !important; }
+          .hero-float-card { padding: 8px 12px !important; border-radius: 14px !important; transform: scale(0.88); }
+          .hero-float-google { left: 0 !important; top: 2% !important; }
+          .hero-float-doctor { left: 0 !important; bottom: 14% !important; }
+          .hero-float-painless { right: 0 !important; top: 26% !important; }
+          .hero-float-patients { right: 0 !important; bottom: 2% !important; }
         }
       `}</style>
     </section>

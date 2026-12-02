@@ -11,17 +11,17 @@ export default function About({ onReadMoreClick }) {
   }, []);
 
   return (
-    <section id="about" style={{ background: '#F8FAFC', padding: '96px 24px' }}>
-      <div ref={ref} className="reveal" style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '64px', alignItems: 'center' }}>
+    <section id="about" className="about-section" style={{ background: '#F8FAFC', padding: '96px 24px', overflow: 'hidden' }}>
+      <div ref={ref} className="reveal about-wrap" style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '64px', alignItems: 'center' }}>
 
         {/* Left text */}
-        <div style={{ flex: '1 1 340px' }}>
+        <div className="about-text" style={{ flex: '1 1 280px' }}>
           <p style={{ color: '#E67E22', fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '12px' }}>TOP DENTAL CLINIC IN BANGALORE</p>
           <h2 style={{ color: '#0F172A', fontSize: 'clamp(1.8rem,4vw,2.6rem)', fontWeight: 900, lineHeight: 1.15, marginBottom: '20px' }}>
             About <span style={{ background: 'linear-gradient(135deg,#E67E22,#F39C12)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Tattva Dental</span>
           </h2>
           {/* Gold line */}
-          <div style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', marginBottom: '24px' }} />
+          <div className="about-divider" style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', marginBottom: '24px' }} />
 
           <p style={{ color: '#475569', lineHeight: 1.85, fontSize: '15.5px', marginBottom: '28px' }}>
             <strong style={{ color: '#0F172A' }}>Tattva Dental</strong>, led by{' '}
@@ -29,9 +29,9 @@ export default function About({ onReadMoreClick }) {
           </p>
 
           {/* Checkmarks */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: '12px', marginBottom: '36px' }}>
+          <div className="about-checks" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: '12px', marginBottom: '36px' }}>
             {checks.map(c => (
-              <div key={c} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div key={c} className="about-check-item" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'linear-gradient(135deg,#E67E22,#F39C12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.8" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
@@ -52,16 +52,16 @@ export default function About({ onReadMoreClick }) {
         </div>
 
         {/* Right photos grid */}
-        <div style={{ flex: '1 1 320px', position: 'relative' }}>
+        <div className="about-photos" style={{ flex: '1 1 280px', position: 'relative' }}>
           {/* Dot decoration */}
-          <div style={{ position: 'absolute', top: '-16px', right: '-16px', display: 'grid', gridTemplateColumns: 'repeat(6,10px)', gap: '7px', zIndex: 0, opacity: 0.5 }}>
+          <div className="about-dots" style={{ position: 'absolute', top: '-16px', right: '-16px', display: 'grid', gridTemplateColumns: 'repeat(6,10px)', gap: '7px', zIndex: 0, opacity: 0.5 }}>
             {Array.from({ length: 30 }).map((_, i) => <div key={i} style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#E67E22' }} />)}
           </div>
 
-          <div style={{ position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="about-photos-grid" style={{ position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             {/* Large image */}
             <div style={{ borderRadius: '16px', overflow: 'hidden', height: '280px', boxShadow: '0 12px 40px rgba(15,23,42,0.15)', gridRow: '1 / 3' }}>
-              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=500&h=560&fit=crop&auto=format&q=80" alt="Tattva Dental Clinic"
+              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=500&h=560&fit=crop&auto=format&q=80" alt="Tattva Dental Clinic" loading="lazy"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 onError={e => {
                   e.target.onerror = null;
@@ -72,7 +72,7 @@ export default function About({ onReadMoreClick }) {
 
             {/* Top right image */}
             <div style={{ borderRadius: '16px', overflow: 'hidden', height: '132px', boxShadow: '0 8px 24px rgba(15,23,42,0.1)' }}>
-              <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=264&fit=crop&auto=format&q=80" alt="Reception"
+              <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=264&fit=crop&auto=format&q=80" alt="Reception" loading="lazy"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 onError={e => {
                   e.target.onerror = null;
@@ -90,6 +90,22 @@ export default function About({ onReadMoreClick }) {
         </div>
 
       </div>
+      <style>{`
+        @media (max-width: 900px) {
+          .about-section { padding: 64px 16px !important; }
+          .about-wrap { flex-direction: column !important; align-items: center !important; gap: 40px !important; }
+          .about-text { text-align: center !important; display: flex; flex-direction: column; align-items: center; width: 100%; }
+          .about-divider { margin: 0 auto 24px !important; }
+          .about-checks { width: 100%; max-width: 480px; justify-items: center !important; }
+          .about-check-item { justify-content: center !important; }
+          .about-photos { width: 100% !important; max-width: 480px; margin: 0 auto !important; }
+          .about-dots { right: 4px !important; top: -10px !important; }
+        }
+        @media (max-width: 480px) {
+          .about-photos-grid { gap: 10px !important; }
+          .about-checks { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
     </section>
   );
 }

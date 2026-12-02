@@ -41,7 +41,7 @@ function Card({ id, Icon, title, text, delay }) {
 
 export default function WhyChooseUs() {
   return (
-    <section style={{ background: '#F8FAFC', padding: '72px 24px' }}>
+    <section className="why-section" style={{ background: '#F8FAFC', padding: '72px 24px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <div className="reveal text-center" style={{ marginBottom: '44px' }}>
           <p style={{ color: '#E67E22', fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '10px' }}>REASONS TO CHOOSE US</p>
@@ -58,9 +58,12 @@ export default function WhyChooseUs() {
           grid-template-columns: repeat(3, 1fr);
           gap: 24px;
         }
-        @media (max-width: 900px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 540px) { .why-grid { grid-template-columns: 1fr; justify-items: center; } }
-        @media (max-width: 540px) { .why-grid > * { width: 100%; max-width: 340px; } }
+        @media (max-width: 900px) { .why-grid { grid-template-columns: repeat(2, 1fr); justify-items: center; } }
+        @media (max-width: 640px) {
+          .why-section { padding: 56px 16px !important; }
+          .why-grid { grid-template-columns: 1fr; justify-items: center; }
+          .why-grid > * { width: 100%; max-width: 380px; }
+        }
       `}</style>
     </section>
   );

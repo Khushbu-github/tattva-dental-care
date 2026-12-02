@@ -25,6 +25,7 @@ function BlogCard({ post, index, onClick }) {
         <img
           src={imgSrc}
           alt={post.title}
+          loading="lazy"
           style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease', display: 'block' }}
           onError={e => { e.target.onerror = null; e.target.style.display = 'none'; }}
           onMouseEnter={e => { e.target.style.transform = 'scale(1.07)'; }}
@@ -42,7 +43,7 @@ function BlogCard({ post, index, onClick }) {
       </div>
 
       {/* Content */}
-      <div style={{ padding: '20px 22px 24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+      <div className="blog-card-body" style={{ padding: '20px 22px 24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <h3 style={{
           color: '#0F172A', fontWeight: 700, fontSize: '15px', lineHeight: 1.45,
           marginBottom: '10px',
@@ -53,7 +54,7 @@ function BlogCard({ post, index, onClick }) {
           display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden',
           marginBottom: '16px',
         }}>{post.excerpt}</p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div className="blog-read-more" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <span style={{
             color: '#E67E22', fontSize: '13px', fontWeight: 700,
             display: 'flex', alignItems: 'center', gap: '4px',
@@ -73,7 +74,7 @@ export default function Blog({ showAll = false, setActivePage }) {
   const posts = expanded ? BLOG_POSTS : BLOG_POSTS.slice(0, 6);
 
   return (
-    <section style={{ background: '#F8FAFC', padding: '96px 24px' }}>
+    <section className="blog-section" style={{ background: '#F8FAFC', padding: '96px 24px' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
         {/* Header */}
@@ -85,7 +86,7 @@ export default function Blog({ showAll = false, setActivePage }) {
         </div>
 
         {/* Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px', marginBottom: '40px' }}>
+        <div className="blog-grid" style={{ marginBottom: '40px' }}>
           {posts.map((post, i) => (
             <BlogCard key={post.id} post={post} index={i} onClick={setActivePage} />
           ))}
@@ -111,6 +112,23 @@ export default function Blog({ showAll = false, setActivePage }) {
           </div>
         )}
       </div>
+      <style>{`
+        .blog-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+        @media (max-width: 960px) {
+          .blog-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+          .blog-section { padding: 56px 16px !important; }
+          .blog-grid { grid-template-columns: 1fr; justify-items: center; }
+          .blog-grid > * { width: 100%; max-width: 400px; }
+          .blog-card-body { text-align: center !important; align-items: center !important; }
+          .blog-read-more { justify-content: center !important; }
+        }
+      `}</style>
     </section>
   );
 }

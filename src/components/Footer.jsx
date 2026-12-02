@@ -20,17 +20,17 @@ export default function Footer({ setActivePage }) {
 
   return (
     <footer style={{ background: 'linear-gradient(145deg,#07101f 0%,#0F172A 50%,#1a2540 100%)', color: 'white', paddingBottom: '80px' }}>
-      {/* Top section — 3 columns */}
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '64px 24px 48px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '48px' }}>
+      {/* Top section — responsive columns */}
+      <div className="footer-grid" style={{ maxWidth: '1200px', margin: '0 auto', padding: '64px 24px 48px' }}>
 
         {/* Brand column */}
-        <div>
-          <div style={{ marginBottom: '20px' }}><Logo size={80} /></div>
+        <div className="footer-col">
+          <div className="footer-logo-wrap" style={{ marginBottom: '20px' }}><Logo size={80} /></div>
           <h3 style={{ color: 'white', fontWeight: 800, fontSize: '17px', margin: '0 0 6px' }}>Tattva Dental Care</h3>
           <p style={{ color: '#F39C12', fontSize: '12px', letterSpacing: '1.5px', marginBottom: '14px' }}>Your gentle dental experience</p>
           <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', lineHeight: 1.75 }}>Advanced, compassionate dental care in Padmanabhanagar, Bangalore. Led by Dr. Archana Bhat (BDS, MDS).</p>
           {/* Social icons */}
-          <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
+          <div className="footer-socials" style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
             {[{ Icon: FB, href: 'https://facebook.com', label: 'Facebook' },
             { Icon: IG, href: 'https://instagram.com', label: 'Instagram' },
             { Icon: YT, href: 'https://youtube.com', label: 'YouTube' }].map(({ Icon, href, label }) => (
@@ -44,11 +44,11 @@ export default function Footer({ setActivePage }) {
         </div>
 
         {/* Quick Links */}
-        <div>
-          <h4 style={{ color: 'white', fontWeight: 700, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '20px', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Quick Links</h4>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div className="footer-col">
+          <h4 className="footer-heading" style={{ color: 'white', fontWeight: 700, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '20px', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Quick Links</h4>
+          <div className="footer-link-list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {NAV.map(({ label, page }) => (
-              <button key={page} onClick={() => go(page)}
+              <button key={page} className="footer-link-btn" onClick={() => go(page)}
                 style={{ background: 'none', border: 'none', textAlign: 'left', cursor: 'pointer', color: 'rgba(255,255,255,0.5)', fontSize: '14px', padding: 0, display: 'flex', alignItems: 'center', gap: '8px', transition: 'color 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.color = '#F39C12'}
                 onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.5)'}
@@ -60,11 +60,11 @@ export default function Footer({ setActivePage }) {
         </div>
 
         {/* Services */}
-        <div>
-          <h4 style={{ color: 'white', fontWeight: 700, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '20px', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Our Services</h4>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div className="footer-col">
+          <h4 className="footer-heading" style={{ color: 'white', fontWeight: 700, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '20px', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Our Services</h4>
+          <div className="footer-link-list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {SERVICES.map(s => (
-              <button key={s} onClick={() => go('treatments')}
+              <button key={s} className="footer-link-btn" onClick={() => go('treatments')}
                 style={{ background: 'none', border: 'none', textAlign: 'left', cursor: 'pointer', color: 'rgba(255,255,255,0.5)', fontSize: '14px', padding: 0, display: 'flex', alignItems: 'center', gap: '8px', transition: 'color 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.color = '#F39C12'}
                 onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.5)'}
@@ -76,16 +76,16 @@ export default function Footer({ setActivePage }) {
         </div>
 
         {/* Contact */}
-        <div>
-          <h4 style={{ color: 'white', fontWeight: 700, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '20px', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Contact Info</h4>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div className="footer-col">
+          <h4 className="footer-heading" style={{ color: 'white', fontWeight: 700, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '20px', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Contact Info</h4>
+          <div className="footer-link-list" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {[
               { icon: '📍', text: '#521, 2nd Floor, 12th Main Road, Padmanabhanagar, Bangalore' },
               { icon: '📞', text: '+91-76761 04362', href: `tel:${CLINIC_INFO.phoneRaw}` },
               { icon: '✉️', text: CLINIC_INFO.email, href: `mailto:${CLINIC_INFO.email}` },
               { icon: '🕐', text: 'Mon – Sun: 10:30 AM – 09:00 PM' },
             ].map(d => (
-              <div key={d.text} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+              <div key={d.text} className="footer-contact-row" style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                 <span style={{ fontSize: '14px', flexShrink: 0 }}>{d.icon}</span>
                 {d.href
                   ? <a href={d.href} style={{ color: 'rgba(255,255,255,0.5)', fontSize: '13px', lineHeight: 1.6, textDecoration: 'none', transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = '#F39C12'} onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.5)'}>{d.text}</a>
@@ -98,10 +98,31 @@ export default function Footer({ setActivePage }) {
       </div>
 
       {/* Bottom copyright */}
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', padding: '20px 24px 0', maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+      <div className="footer-bottom" style={{ borderTop: '1px solid rgba(255,255,255,0.07)', padding: '20px 24px 0', maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '13px', margin: 0 }}>© {CLINIC_INFO.copyrightYear} Tattva Dental Care. DigitalOrbit 7483662048. All rights reserved.</p>
         <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '13px', margin: 0 }}>Designed by <span style={{ color: '#E67E22', fontWeight: 600 }}>{CLINIC_INFO.designer}</span></p>
       </div>
+      <style>{`
+        .footer-grid {
+          display: grid;
+          grid-template-columns: 1.3fr 0.9fr 1fr 1.2fr;
+          gap: 48px;
+        }
+        @media (max-width: 900px) {
+          .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+        }
+        @media (max-width: 640px) {
+          .footer-grid { grid-template-columns: 1fr; padding: 48px 16px 36px !important; gap: 36px !important; justify-items: center; }
+          .footer-col { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: 360px; }
+          .footer-logo-wrap { display: flex; justify-content: center; }
+          .footer-heading { width: 100%; text-align: center; }
+          .footer-socials { justify-content: center !important; }
+          .footer-link-list { align-items: center !important; width: 100%; }
+          .footer-link-btn { justify-content: center !important; text-align: center !important; }
+          .footer-contact-row { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 4px !important; }
+          .footer-bottom { flex-direction: column !important; justify-content: center !important; text-align: center !important; gap: 8px !important; padding: 20px 16px 0 !important; }
+        }
+      `}</style>
     </footer>
   );
 }

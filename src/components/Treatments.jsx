@@ -40,7 +40,7 @@ function TreatmentCard({ t, onClick, index }) {
     >
       {/* Image */}
       <div style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
-        <img src={t.image} alt={t.title}
+        <img src={t.image} alt={t.title} loading="lazy"
           style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
           onError={e => { e.target.onerror = null; e.target.src = `https://placehold.co/400x200/1E293B/E67E22?text=${encodeURIComponent(t.title)}`; }}
           onMouseEnter={e => { e.target.style.transform = 'scale(1.08)'; }}
@@ -57,7 +57,7 @@ function TreatmentCard({ t, onClick, index }) {
         <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" width="15" height="15"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </div>
       {/* Description */}
-      <div style={{ padding: '16px 18px 20px' }}>
+      <div className="treatment-card-body" style={{ padding: '16px 18px 20px' }}>
         <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13px', lineHeight: 1.7, margin: 0,
           display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
           {t.description}
@@ -82,8 +82,8 @@ export default function Treatments({ showAll = false }) {
   };
 
   return (
-    <section id="treatments" className="bg-navy-pattern py-20">
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
+    <section id="treatments" className="bg-navy-pattern treatments-section" style={{ padding: '80px 24px' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
@@ -123,7 +123,7 @@ export default function Treatments({ showAll = false }) {
             <p style={{ fontSize: '16px' }}>No treatments in this category yet.</p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+          <div className="treatments-grid">
             {visible.map((t, i) => (
               <TreatmentCard key={t.id} t={t} onClick={setModal} index={i} />
             ))}
@@ -180,13 +180,13 @@ export default function Treatments({ showAll = false }) {
               </button>
             </div>
             {/* Modal content */}
-            <div style={{ padding: '28px 32px 32px' }}>
+            <div className="treatment-modal-body" style={{ padding: '28px 32px 32px' }}>
               <span style={{ background: 'linear-gradient(135deg,#E67E22,#F39C12)', color: 'white', borderRadius: '20px', padding: '4px 14px', fontSize: '11px', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>
                 {CAT_MAP[modal.id] || 'General'}
               </span>
               <h3 style={{ color: '#0F172A', fontSize: 'clamp(1.3rem,3vw,1.7rem)', fontWeight: 800, margin: '14px 0 10px' }}>{modal.title}</h3>
               <p style={{ color: '#475569', lineHeight: 1.8, fontSize: '15px', marginBottom: '28px' }}>{modal.description}</p>
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <div className="treatment-modal-actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <a
                   href={`https://wa.me/${CLINIC_INFO.phoneRaw}?text=${encodeURIComponent(`Hi, I'd like to book ${modal.title} at Tattva Dental Care`)}`}
                   target="_blank" rel="noopener noreferrer"
@@ -205,6 +205,24 @@ export default function Treatments({ showAll = false }) {
           </div>
         </div>
       )}
+      <style>{`
+        .treatments-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+        @media (max-width: 960px) {
+          .treatments-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+          .treatments-section { padding: 56px 16px !important; }
+          .treatments-grid { grid-template-columns: 1fr; justify-items: center; }
+          .treatments-grid > * { width: 100%; max-width: 400px; }
+          .treatment-card-body { text-align: center !important; }
+          .treatment-modal-body { padding: 24px 20px !important; text-align: center !important; }
+          .treatment-modal-actions { justify-content: center !important; }
+        }
+      `}</style>
     </section>
   );
 }

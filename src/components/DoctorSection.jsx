@@ -19,19 +19,19 @@ export default function DoctorSection({ onBookClick }) {
   }, []);
 
   return (
-    <section style={{ background: 'linear-gradient(135deg,#0F172A 0%,#1E293B 100%)', padding: '96px 24px', overflow: 'hidden' }}>
+    <section className="doctor-section" style={{ position: 'relative', background: 'linear-gradient(135deg,#0F172A 0%,#1E293B 100%)', padding: '96px 24px', overflow: 'hidden' }}>
       {/* Gold glow */}
       <div style={{ position: 'absolute', top: 0, right: 0, width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(230,126,34,0.08) 0%, transparent 65%)', pointerEvents: 'none' }} />
 
-      <div ref={ref} className="reveal" style={{ maxWidth: '1140px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '64px', alignItems: 'center', position: 'relative', zIndex: 1 }}>
+      <div ref={ref} className="reveal doctor-wrap" style={{ maxWidth: '1140px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '64px', alignItems: 'center', position: 'relative', zIndex: 1 }}>
 
         {/* Doctor image */}
-        <div style={{ flex: '0 0 auto', position: 'relative', paddingBottom: '28px' }}>
+        <div className="doctor-img-col" style={{ flex: '0 0 auto', position: 'relative', paddingBottom: '28px' }}>
           {/* Decorative glow rings behind the image */}
           <div style={{
             position: 'absolute', top: '50%', left: '50%',
             transform: 'translate(-50%, -52%)',
-            width: 'clamp(300px,38vw,400px)', height: 'clamp(300px,38vw,400px)',
+            width: 'min(400px, 90vw)', height: 'min(400px, 90vw)',
             borderRadius: '50%',
             background: 'radial-gradient(circle, rgba(230,126,34,0.22) 0%, rgba(243,156,18,0.10) 45%, transparent 70%)',
             filter: 'blur(2px)',
@@ -40,7 +40,7 @@ export default function DoctorSection({ onBookClick }) {
           <div style={{
             position: 'absolute', top: '50%', left: '50%',
             transform: 'translate(-50%, -52%)',
-            width: 'clamp(270px,34vw,360px)', height: 'clamp(270px,34vw,360px)',
+            width: 'min(360px, 82vw)', height: 'min(360px, 82vw)',
             borderRadius: '50%',
             border: '2px dashed rgba(230,126,34,0.30)',
             animation: 'spin 20s linear infinite',
@@ -74,22 +74,22 @@ export default function DoctorSection({ onBookClick }) {
         </div>
 
         {/* Right content */}
-        <div style={{ flex: '1 1 300px', paddingTop: '20px' }}>
+        <div className="doctor-info-col" style={{ flex: '1 1 300px', paddingTop: '20px' }}>
           <p style={{ color: '#E67E22', fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '12px' }}>MEET YOUR DOCTOR</p>
           <h2 style={{ color: 'white', fontSize: 'clamp(1.8rem,4vw,2.6rem)', fontWeight: 900, lineHeight: 1.15, marginBottom: '8px' }}>
             Led By The Best,<br />
             <span style={{ background: 'linear-gradient(135deg,#E67E22,#F39C12)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Dr. Archana Bhat</span>
           </h2>
-          <div style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', marginBottom: '24px' }} />
+          <div className="doctor-divider" style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', marginBottom: '24px' }} />
 
           <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '15px', lineHeight: 1.8, marginBottom: '28px' }}>
             With over 10 years of clinical excellence, Dr. Archana Bhat brings a compassionate touch and deep expertise to every patient. Specializing in cosmetic, restorative, and pediatric dentistry, she has transformed thousands of smiles across Bangalore.
           </p>
 
           {/* Credential list */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '36px' }}>
+          <div className="doctor-creds" style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '36px' }}>
             {creds.map(c => (
-              <div key={c} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div key={c} className="doctor-creds-item" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'rgba(230,126,34,0.15)', border: '1px solid rgba(230,126,34,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="#E67E22" strokeWidth="2.5" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
@@ -114,6 +114,17 @@ export default function DoctorSection({ onBookClick }) {
           </button>
         </div>
       </div>
+      <style>{`
+        @media (max-width: 900px) {
+          .doctor-section { padding: 64px 16px !important; }
+          .doctor-wrap { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 36px !important; }
+          .doctor-img-col { margin: 0 auto !important; display: flex; flex-direction: column; align-items: center; }
+          .doctor-info-col { flex: 1 1 100% !important; width: 100% !important; padding-top: 8px !important; display: flex; flex-direction: column; align-items: center; text-align: center; }
+          .doctor-divider { margin: 0 auto 24px !important; }
+          .doctor-creds { align-items: center !important; margin: 0 auto 32px !important; }
+          .doctor-creds-item { justify-content: center !important; text-align: center; }
+        }
+      `}</style>
     </section>
   );
 }

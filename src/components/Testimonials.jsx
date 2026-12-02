@@ -11,7 +11,7 @@ const GoogleG = () => (
 );
 
 const Stars = ({ count = 5 }) => (
-  <div style={{ display: 'flex', gap: '2px' }}>
+  <div className="review-stars" style={{ display: 'flex', gap: '2px' }}>
     {Array.from({ length: 5 }).map((_, i) => (
       <svg key={i} viewBox="0 0 20 20" fill={i < count ? '#F39C12' : '#e5e7eb'} width="16" height="16">
         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
@@ -22,10 +22,10 @@ const Stars = ({ count = 5 }) => (
 
 function ReviewCard({ rev, isActive }) {
   return (
-    <div style={{ background: 'white', borderRadius: '20px', padding: '28px', boxShadow: '0 4px 24px rgba(15,23,42,0.08)', border: `1px solid ${isActive ? 'rgba(230,126,34,0.2)' : 'rgba(15,23,42,0.05)'}`, transition: 'all 0.3s ease', transform: isActive ? 'scale(1.02)' : 'scale(1)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '14px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <img src={rev.avatar} alt={rev.name} style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(230,126,34,0.3)' }}
+    <div className="review-card" style={{ background: 'white', borderRadius: '20px', padding: '28px', boxShadow: '0 4px 24px rgba(15,23,42,0.08)', border: `1px solid ${isActive ? 'rgba(230,126,34,0.2)' : 'rgba(15,23,42,0.05)'}`, transition: 'all 0.3s ease', transform: isActive ? 'scale(1.02)' : 'scale(1)' }}>
+      <div className="review-card-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '14px' }}>
+        <div className="review-author" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <img src={rev.avatar} alt={rev.name} loading="lazy" style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(230,126,34,0.3)' }}
             onError={e => { e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(rev.name)}&background=E67E22&color=fff`; }} />
           <div>
             <p style={{ fontWeight: 700, color: '#0F172A', fontSize: '15px', margin: 0 }}>{rev.name}</p>
@@ -59,7 +59,7 @@ export default function Testimonials() {
   const goTo = (i) => { setCurrent(i); clearInterval(timer.current); timer.current = setInterval(() => setCurrent(c => (c + 1) % TESTIMONIALS.length), 5000); };
 
   return (
-    <section style={{ background: 'linear-gradient(135deg,#FEF9F3 0%,#FFF8EE 100%)', padding: '96px 24px' }}>
+    <section className="testimonials-section" style={{ background: 'linear-gradient(135deg,#FEF9F3 0%,#FFF8EE 100%)', padding: '96px 24px' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Header */}
         <div className="reveal" style={{ textAlign: 'center', marginBottom: '56px' }}>
@@ -97,7 +97,15 @@ export default function Testimonials() {
 
       <style>{`
         @media (min-width: 768px) { .testimonials-desktop { display: block !important; } .testimonials-mobile { display: none !important; } }
-        @media (max-width: 767px) { .testimonials-desktop { display: none !important; } .testimonials-mobile { display: block !important; } }
+        @media (max-width: 767px) {
+          .testimonials-section { padding: 56px 16px !important; }
+          .testimonials-desktop { display: none !important; }
+          .testimonials-mobile { display: block !important; }
+          .testimonials-mobile .review-card { text-align: center !important; padding: 24px 20px !important; }
+          .testimonials-mobile .review-card-head { flex-direction: column !important; align-items: center !important; gap: 10px !important; }
+          .testimonials-mobile .review-author { flex-direction: column !important; align-items: center !important; text-align: center !important; }
+          .testimonials-mobile .review-stars { justify-content: center !important; }
+        }
       `}</style>
     </section>
   );
