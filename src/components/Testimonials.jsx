@@ -35,7 +35,7 @@ function ReviewCard({ rev, isActive }) {
         <GoogleG />
       </div>
       <Stars count={rev.stars} />
-      <p style={{ color: '#475569', fontSize: '14px', lineHeight: 1.75, margin: '14px 0 16px' }}>{rev.review}</p>
+      <p className="review-text" style={{ color: '#475569', fontSize: '14px', lineHeight: 1.75, margin: '14px 0 16px' }}>{rev.review}</p>
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(34,197,94,0.1)', borderRadius: '20px', padding: '4px 12px' }}>
         <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#22c55e', display: 'block' }} />
         <span style={{ color: '#16a34a', fontSize: '11px', fontWeight: 600 }}>Verified Google Review</span>
@@ -65,8 +65,8 @@ export default function Testimonials() {
         <div className="reveal" style={{ textAlign: 'center', marginBottom: '56px' }}>
           <p style={{ color: '#E67E22', fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '10px' }}>PATIENT REVIEWS</p>
           <h2 style={{ color: '#0F172A', fontSize: 'clamp(1.8rem,4vw,2.6rem)', fontWeight: 900, marginBottom: '8px' }}>People Say The Nicest Things</h2>
-          <p style={{ color: '#64748b', fontSize: '15px' }}>Check out our happy patients' feedback</p>
-          <div style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', margin: '16px auto 0' }} />
+          <p style={{ color: '#64748b', fontSize: '15px', marginBottom: '16px' }}>5.0 ★ Rated on Google — read real patient experiences</p>
+          <div style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', margin: '0 auto' }} />
         </div>
 
         {/* Desktop — 3 col */}
@@ -93,6 +93,28 @@ export default function Testimonials() {
             ))}
           </div>
         </div>
+
+        {/* Google Reviews Link */}
+        <div style={{ textAlign: 'center', marginTop: '40px' }}>
+          <a
+            href="https://www.google.com/search?q=Tattva+Dental+Care+Padmanabhanagar+Bangalore+reviews"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '10px',
+              background: 'white', color: '#0F172A', fontWeight: 700, fontSize: '14px',
+              padding: '13px 26px', borderRadius: '50px', textDecoration: 'none',
+              border: '1.5px solid rgba(15,23,42,0.12)',
+              boxShadow: '0 4px 18px rgba(15,23,42,0.06)',
+              transition: 'all 0.25s ease',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = '#E67E22'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(15,23,42,0.12)'; e.currentTarget.style.transform = ''; }}
+          >
+            <GoogleG />
+            <span>View All Reviews on Google →</span>
+          </a>
+        </div>
       </div>
 
       <style>{`
@@ -102,6 +124,7 @@ export default function Testimonials() {
           .testimonials-desktop { display: none !important; }
           .testimonials-mobile { display: block !important; }
           .testimonials-mobile .review-card { text-align: center !important; padding: 24px 20px !important; }
+          .testimonials-mobile .review-text { text-align: justify !important; text-justify: inter-word; }
           .testimonials-mobile .review-card-head { flex-direction: column !important; align-items: center !important; gap: 10px !important; }
           .testimonials-mobile .review-author { flex-direction: column !important; align-items: center !important; text-align: center !important; }
           .testimonials-mobile .review-stars { justify-content: center !important; }

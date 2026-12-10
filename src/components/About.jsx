@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const checks = ['Painless & Gentle Procedures', 'Comprehensive Family Dentistry', 'Modern Sterilization Standards', '7-Day Open Clinic'];
+const checks = ['Painless & Gentle Procedures', 'Comprehensive Family Dentistry', 'Modern Sterilization Standards', 'Mon – Sat Open (Sunday Holiday)'];
 
 export default function About({ onReadMoreClick }) {
   const ref = useRef(null);
@@ -23,7 +23,7 @@ export default function About({ onReadMoreClick }) {
           {/* Gold line */}
           <div className="about-divider" style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', marginBottom: '24px' }} />
 
-          <p style={{ color: '#475569', lineHeight: 1.85, fontSize: '15.5px', marginBottom: '28px' }}>
+          <p className="about-desc" style={{ color: '#475569', lineHeight: 1.85, fontSize: '15.5px', marginBottom: '28px' }}>
             <strong style={{ color: '#0F172A' }}>Tattva Dental</strong>, led by{' '}
             <strong style={{ color: '#E67E22' }}>Dr. Archana Bhat (BDS, MDS)</strong>, is dedicated to providing advanced, compassionate, and ethical dental care in a calm and welcoming environment. With years of experience and a passion for precision, Dr. Archana offers personalized treatments ranging from preventive care and cosmetic dentistry to root canals and dental implants. At Tattva Dental, we focus on patient comfort, modern techniques, and long-lasting results, because your smile deserves the very best.
           </p>
@@ -95,9 +95,10 @@ export default function About({ onReadMoreClick }) {
           .about-section { padding: 64px 16px !important; }
           .about-wrap { flex-direction: column !important; align-items: center !important; gap: 40px !important; }
           .about-text { text-align: center !important; display: flex; flex-direction: column; align-items: center; width: 100%; }
+          .about-desc { text-align: justify !important; text-justify: inter-word; width: 100%; }
           .about-divider { margin: 0 auto 24px !important; }
-          .about-checks { width: 100%; max-width: 480px; justify-items: center !important; }
-          .about-check-item { justify-content: center !important; }
+          .about-checks { width: fit-content !important; max-width: 100%; margin: 0 auto 32px !important; justify-items: start !important; }
+          .about-check-item { justify-content: flex-start !important; text-align: left !important; }
           .about-photos { width: 100% !important; max-width: 480px; margin: 0 auto !important; }
           .about-dots { right: 4px !important; top: -10px !important; }
         }

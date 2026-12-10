@@ -28,7 +28,7 @@ export default function Footer({ setActivePage }) {
           <div className="footer-logo-wrap" style={{ marginBottom: '20px' }}><Logo size={80} /></div>
           <h3 style={{ color: 'white', fontWeight: 800, fontSize: '17px', margin: '0 0 6px' }}>Tattva Dental Care</h3>
           <p style={{ color: '#F39C12', fontSize: '12px', letterSpacing: '1.5px', marginBottom: '14px' }}>Your gentle dental experience</p>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', lineHeight: 1.75 }}>Advanced, compassionate dental care in Padmanabhanagar, Bangalore. Led by Dr. Archana Bhat (BDS, MDS).</p>
+          <p className="footer-brand-desc" style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', lineHeight: 1.75 }}>Advanced, compassionate dental care in Padmanabhanagar, Bangalore. Led by Dr. Archana Bhat (BDS, MDS).</p>
           {/* Social icons */}
           <div className="footer-socials" style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
             {[{ Icon: FB, href: 'https://facebook.com', label: 'Facebook' },
@@ -83,7 +83,7 @@ export default function Footer({ setActivePage }) {
               { icon: '📍', text: '#521, 2nd Floor, 12th Main Road, Padmanabhanagar, Bangalore' },
               { icon: '📞', text: '+91-76761 04362', href: `tel:${CLINIC_INFO.phoneRaw}` },
               { icon: '✉️', text: CLINIC_INFO.email, href: `mailto:${CLINIC_INFO.email}` },
-              { icon: '🕐', text: 'Mon – Sun: 10:30 AM – 09:00 PM' },
+              { icon: '🕐', text: 'Mon – Sat: 10:30 AM – 09:00 PM (Sun Holiday)' },
             ].map(d => (
               <div key={d.text} className="footer-contact-row" style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                 <span style={{ fontSize: '14px', flexShrink: 0 }}>{d.icon}</span>
@@ -114,6 +114,7 @@ export default function Footer({ setActivePage }) {
         @media (max-width: 640px) {
           .footer-grid { grid-template-columns: 1fr; padding: 48px 16px 36px !important; gap: 36px !important; justify-items: center; }
           .footer-col { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: 360px; }
+          .footer-brand-desc { text-align: justify !important; text-justify: inter-word; }
           .footer-logo-wrap { display: flex; justify-content: center; }
           .footer-heading { width: 100%; text-align: center; }
           .footer-socials { justify-content: center !important; }

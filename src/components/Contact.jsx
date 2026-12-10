@@ -62,7 +62,7 @@ export default function Contact() {
     { icon: <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>, label: 'Address', value: '#521, 2nd floor, 12th Main Road, Padmanabhanagar, Bangalore' },
     { icon: <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>, label: 'Call Us', value: '+91-76761 04362', href: `tel:${CLINIC_INFO.phoneRaw}` },
     { icon: <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>, label: 'Email', value: CLINIC_INFO.email, href: `mailto:${CLINIC_INFO.email}` },
-    { icon: <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>, label: 'Hours', value: 'Mon – Sun: 10:30 AM – 09:00 PM' },
+    { icon: <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>, label: 'Hours', value: 'Mon – Sat: 10:30 AM – 09:00 PM (Sun Holiday)' },
   ];
 
   return (
@@ -81,7 +81,7 @@ export default function Contact() {
           {/* Left — location info */}
           <div className="contact-info">
             <h3 style={{ color: '#0F172A', fontSize: '1.5rem', fontWeight: 800, marginBottom: '10px' }}>Find Us Here</h3>
-            <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.7, marginBottom: '28px' }}>
+            <p className="contact-intro-desc" style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.7, marginBottom: '28px' }}>
               If you're looking for any of our treatments, please contact us and we will get back to you shortly.
             </p>
 
@@ -228,6 +228,7 @@ export default function Contact() {
         @media (max-width: 900px) {
           .contact-grid { grid-template-columns: 1fr; gap: 36px; justify-items: center; }
           .contact-info { text-align: center; width: 100%; max-width: 520px; }
+          .contact-intro-desc { text-align: justify !important; text-justify: inter-word; }
           .contact-detail-row { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 4px !important; }
           .contact-dot { margin-top: 0 !important; }
           .contact-form-card { max-width: 520px; }

@@ -82,7 +82,7 @@ export default function DoctorSection({ onBookClick }) {
           </h2>
           <div className="doctor-divider" style={{ width: '56px', height: '3px', background: 'linear-gradient(90deg,#E67E22,#F39C12)', borderRadius: '99px', marginBottom: '24px' }} />
 
-          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '15px', lineHeight: 1.8, marginBottom: '28px' }}>
+          <p className="doctor-bio" style={{ color: 'rgba(255,255,255,0.6)', fontSize: '15px', lineHeight: 1.8, marginBottom: '28px' }}>
             With over 10 years of clinical excellence, Dr. Archana Bhat brings a compassionate touch and deep expertise to every patient. Specializing in cosmetic, restorative, and pediatric dentistry, she has transformed thousands of smiles across Bangalore.
           </p>
 
@@ -120,9 +120,10 @@ export default function DoctorSection({ onBookClick }) {
           .doctor-wrap { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 36px !important; }
           .doctor-img-col { margin: 0 auto !important; display: flex; flex-direction: column; align-items: center; }
           .doctor-info-col { flex: 1 1 100% !important; width: 100% !important; padding-top: 8px !important; display: flex; flex-direction: column; align-items: center; text-align: center; }
+          .doctor-bio { text-align: justify !important; text-justify: inter-word; width: 100%; }
           .doctor-divider { margin: 0 auto 24px !important; }
-          .doctor-creds { align-items: center !important; margin: 0 auto 32px !important; }
-          .doctor-creds-item { justify-content: center !important; text-align: center; }
+          .doctor-creds { width: fit-content !important; max-width: 100% !important; align-items: flex-start !important; margin: 0 auto 32px !important; }
+          .doctor-creds-item { justify-content: flex-start !important; text-align: left !important; }
         }
       `}</style>
     </section>

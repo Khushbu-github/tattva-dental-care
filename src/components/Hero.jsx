@@ -446,7 +446,7 @@ export default function Hero({ onDetailsClick }) {
             <span style={{ fontSize: '16px' }}>📍</span>
             <div>
               <div style={{ color: 'rgba(255,255,255,0.65)', fontSize: '12px', fontWeight: 600 }}>Padmanabhanagar, Bangalore</div>
-              <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '11px' }}>Open Daily 10:30 AM – 9 PM</div>
+              <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '11px' }}>Mon – Sat: 10:30 AM – 9 PM (Sun Closed)</div>
             </div>
           </div>
 
@@ -480,7 +480,7 @@ export default function Hero({ onDetailsClick }) {
           .hero-main { flex-direction: column !important; padding: 64px 20px 40px !important; gap: 36px !important; }
           .hero-left { align-items: center !important; text-align: center !important; width: 100% !important; }
           .hero-ticker { justify-content: center !important; }
-          .hero-desc { margin-left: auto !important; margin-right: auto !important; margin-bottom: 28px !important; }
+          .hero-desc { margin-left: auto !important; margin-right: auto !important; margin-bottom: 28px !important; text-align: justify !important; text-justify: inter-word; }
           .hero-ctas { justify-content: center !important; margin-bottom: 32px !important; }
           .hero-proof { justify-content: center !important; }
           .hero-right { min-height: 360px !important; width: 100% !important; display: flex !important; justify-content: center !important; }

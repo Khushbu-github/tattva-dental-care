@@ -58,7 +58,7 @@ function TreatmentCard({ t, onClick, index }) {
       </div>
       {/* Description */}
       <div className="treatment-card-body" style={{ padding: '16px 18px 20px' }}>
-        <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13px', lineHeight: 1.7, margin: 0,
+        <p className="treatment-desc" style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13px', lineHeight: 1.7, margin: 0,
           display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
           {t.description}
         </p>
@@ -185,7 +185,7 @@ export default function Treatments({ showAll = false }) {
                 {CAT_MAP[modal.id] || 'General'}
               </span>
               <h3 style={{ color: '#0F172A', fontSize: 'clamp(1.3rem,3vw,1.7rem)', fontWeight: 800, margin: '14px 0 10px' }}>{modal.title}</h3>
-              <p style={{ color: '#475569', lineHeight: 1.8, fontSize: '15px', marginBottom: '28px' }}>{modal.description}</p>
+              <p className="treatment-modal-desc" style={{ color: '#475569', lineHeight: 1.8, fontSize: '15px', marginBottom: '28px' }}>{modal.description}</p>
               <div className="treatment-modal-actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <a
                   href={`https://wa.me/${CLINIC_INFO.phoneRaw}?text=${encodeURIComponent(`Hi, I'd like to book ${modal.title} at Tattva Dental Care`)}`}
@@ -218,8 +218,10 @@ export default function Treatments({ showAll = false }) {
           .treatments-section { padding: 56px 16px !important; }
           .treatments-grid { grid-template-columns: 1fr; justify-items: center; }
           .treatments-grid > * { width: 100%; max-width: 400px; }
-          .treatment-card-body { text-align: center !important; }
+          .treatment-card-body { text-align: left !important; }
+          .treatment-desc { text-align: justify !important; text-justify: inter-word; }
           .treatment-modal-body { padding: 24px 20px !important; text-align: center !important; }
+          .treatment-modal-desc { text-align: justify !important; text-justify: inter-word; }
           .treatment-modal-actions { justify-content: center !important; }
         }
       `}</style>

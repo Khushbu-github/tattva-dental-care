@@ -12,7 +12,7 @@ const WHY = [
   { id:'pain-free',             Icon:ShieldIcon, title:'Pain Free Treatment',  text:'Pain-Free Dentistry for nervous patients' },
   { id:'specialists',           Icon:MedalIcon,  title:'Trained Specialists',  text:'A highly-skilled team backed by state-of-the-art technology' },
   { id:'advanced-equipment',    Icon:EquipIcon,  title:'Advanced Equipment',   text:'State-of-the-art tools for precise and efficient treatments' },
-  { id:'flexible-appointments', Icon:ClockIcon,  title:'Flexible Appointments',text:'Convenient scheduling options including evenings & weekends' },
+  { id:'flexible-appointments', Icon:ClockIcon,  title:'Flexible Appointments',text:'Convenient scheduling options including evenings & Saturdays (Sun Holiday)' },
   { id:'personalized-care',     Icon:PersonIcon, title:'Personalized Care',    text:'Tailored dental solutions based on individual patient needs' },
 ];
 

@@ -1,4 +1,4 @@
-﻿// Image imports
+// Image imports
 import rootCanalImg from "../assets/Root Canal Treatment.jpg";
 import invisalignImg from "../assets/Invisalign.jpg";
 import teethOrthodonticsImg from "../assets/Teeth Orthodontics.jpg";
@@ -46,7 +46,7 @@ export const CLINIC_INFO = {
   phoneRaw: "917676104362",
   email: "dr.archanasbhat@gmail.com",
   address: "#521, Tattva Dental Care, 2nd floor, 12th main road, padmanabhnagar , Bangalore, India, Karnataka",
-  workingHours: "Mon – Sun: 10:30 AM – 09:00 PM",
+  workingHours: "Mon – Sat: 10:30 AM – 09:00 PM (Sun Holiday)",
   qrCodeUrl: "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://tattvadentalcare.in",
   designer: "Khushbu",
   copyrightYear: 2025,
@@ -163,7 +163,7 @@ export const WHY_CHOOSE_US = [
     id: "flexible-appointments",
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
     title: "Flexible Appointments",
-    text: "Convenient scheduling options including evenings & weekends"
+    text: "Convenient scheduling options including evenings & Saturdays"
   },
   {
     id: "personalized-care",
@@ -177,77 +177,181 @@ export const TESTIMONIALS = [
   {
     id: 1,
     name: "Bala Chandra",
-    timeAgo: "1 year ago",
+    timeAgo: "Google Review",
     stars: 5,
     avatar: "https://ui-avatars.com/api/?name=Bala+Chandra&background=E67E22&color=fff&size=80",
-    review: "I had severe tooth pain and needed root canal. Dr Archana made the procedure completely painless and comfortable. The clinic is clean and the staff is very friendly. Highly recommend Tattva Dental Care!"
+    review: "I had severe tooth pain and needed a root canal. Dr. Archana made the procedure completely painless and explained every step. The treatment was done in a single sitting, and I was able to get back to normal without any discomfort. Truly the best dental care in Banashankari!"
   },
   {
     id: 2,
     name: "Tumma Mohith",
-    timeAgo: "1 year ago",
+    timeAgo: "Google Review",
     stars: 5,
     avatar: "https://ui-avatars.com/api/?name=Tumma+Mohith&background=0F172A&color=fff&size=80",
-    review: "I was nervous about getting my wisdom tooth removed, but the dentist at tattva dental care, banashankari made it a painless and smooth experience. The staff was very professional and caring throughout."
+    review: "I was nervous about getting my wisdom tooth removed, but the dentist at Tattva Dental Care made it a painless and smooth experience. The recovery was quick, and I didn't have any complications. Highly recommend their expertise!"
   },
   {
     id: 3,
-    name: "Priya Sharma",
-    timeAgo: "8 months ago",
+    name: "Verified Patient",
+    timeAgo: "Patient Review",
     stars: 5,
-    avatar: "https://ui-avatars.com/api/?name=Priya+Sharma&background=11998e&color=fff&size=80",
-    review: "Got my Invisalign treatment here and the results are amazing! Dr. Archana is very patient and explains everything clearly. The clinic environment is very calming. Definitely recommend Tattva Dental."
+    avatar: "https://ui-avatars.com/api/?name=Patient+Review&background=11998e&color=fff&size=80",
+    review: "Dr. Archana Bhat is very calm, listens carefully, and explains the dental issue clearly before proceeding. I underwent a delicate root canal treatment here — the clinic is hygienic, well-equipped, and the staff is welcoming."
   }
 ];
 
 export const BLOG_POSTS = [
   {
     id: 1,
-    title: "Braces And Aligners In Banashankari…",
+    category: "Orthodontics",
+    readTime: "4 min read",
+    author: "Dr. Archana Bhat (BDS, MDS)",
+    title: "Braces And Aligners In Banashankari & Padmanabhanagar",
     image: teethOrthodonticsImg,
-    excerpt: "Discover the best orthodontic options available at Tattva Dental Care in Banashankari. Dr. Archana Bhat combines deep clinical expertise with a gentle, patient-first approach."
+    excerpt: "Discover the best orthodontic options available at Tattva Dental Care in Padmanabhanagar & Banashankari. Dr. Archana Bhat combines deep clinical expertise with a gentle, patient-first approach.",
+    content: [
+      "Crooked, crowded, or misaligned teeth do not just affect how your smile looks — they can also make brushing harder, trap plaque, and cause uneven bite pressure on your jaw.",
+      "At Tattva Dental Care in Padmanabhanagar (serving Banashankari and South Bangalore), we offer a complete range of orthodontic solutions tailored to teens and adults, including precision metal braces, aesthetic tooth-coloured ceramic braces, and transparent removable aligners.",
+      "Every orthodontic journey starts with a detailed clinical evaluation and digital smile assessment so you know the expected timeline, hygiene tips, and realistic outcome before beginning treatment."
+    ],
+    highlights: [
+      "Choice of metal braces, ceramic braces, or clear aligners",
+      "Customized bite alignment for both teens and adults",
+      "Gentle adjustments with regular follow-up care"
+    ]
   },
   {
     id: 2,
-    title: "Dental Crowns & Bridges In Padmanabhanagar…",
+    category: "Restoration",
+    readTime: "4 min read",
+    author: "Dr. Archana Bhat (BDS, MDS)",
+    title: "Dental Crowns & Bridges In Padmanabhanagar",
     image: crownsBridgesImg,
-    excerpt: "Learn about how dental crowns and bridges can restore your smile at our Padmanabhanagar clinic. Expert care with modern materials."
+    excerpt: "Learn how custom dental crowns and bridges restore strength, chewing comfort, and a natural look to damaged or missing teeth at our Padmanabhanagar clinic.",
+    content: [
+      "When a tooth is heavily decayed, cracked, or has undergone a root canal treatment, a dental crown acts like a protective helmet that restores full biting strength and prevents fractures.",
+      "If one or more teeth are missing, a custom dental bridge anchors securely to neighbouring teeth to fill the gap, stopping nearby teeth from shifting out of alignment.",
+      "We work with high-precision zirconia, all-ceramic, and porcelain-fused-to-metal restorations matched seamlessly to your natural tooth shade."
+    ],
+    highlights: [
+      "Shade-matched ceramic and zirconia options for a natural look",
+      "Protects root-canal treated and weakened teeth long-term",
+      "Restores comfortable chewing and clear speech"
+    ]
   },
   {
     id: 3,
-    title: "Banashankari's Trusted Family Dental Clinic…",
+    category: "Family Care",
+    readTime: "3 min read",
+    author: "Dr. Archana Bhat (BDS, MDS)",
+    title: "Padmanabhanagar & Banashankari's Trusted Family Dental Clinic",
     image: smileDesignImg,
-    excerpt: "Tattva Dental Care is Banashankari's most trusted family dental clinic. We cater to patients of all ages with personalized dental care."
+    excerpt: "Tattva Dental Care is your neighbourhood family dental clinic in Padmanabhanagar, providing calm, ethical, and painless care for children, adults, and seniors.",
+    content: [
+      "Finding one dental clinic that everyone in the family feels comfortable visiting makes preventive oral care much easier. From a child's very first dental check-up to crowns, implants, and gum care for parents and grandparents, consistent follow-up protects smiles at every age.",
+      "Led by Dr. Archana Bhat (BDS, MDS), Tattva Dental Care follows strict sterilization standards, transparent treatment discussions, and gentle chairside techniques designed especially for anxious patients.",
+      "Our clinic is conveniently open Monday to Saturday from 10:30 AM to 9:00 PM (Sunday Holiday), making evening and Saturday appointments easy to schedule."
+    ],
+    highlights: [
+      "Comprehensive care for kids, adults, and senior citizens",
+      "Transparent diagnosis with zero unnecessary procedures",
+      "Convenient Mon – Sat timings up to 9:00 PM"
+    ]
   },
   {
     id: 4,
-    title: "Why Choose Tattva Dental Care for Dental Implants…",
+    category: "Implants",
+    readTime: "5 min read",
+    author: "Dr. Archana Bhat (BDS, MDS)",
+    title: "Why Choose Tattva Dental Care for Dental Implants",
     image: dentalImplantsImg,
-    excerpt: "Find out why Tattva Dental Care is the most trusted clinic for dental implant procedures in Bangalore. State-of-the-art infrastructure and expert care."
+    excerpt: "Find out why dental implants are the closest, strongest replacement for missing natural teeth — and how our careful planning delivers lasting comfort.",
+    content: [
+      "A dental implant replaces both the root and crown of a missing tooth. Placed gently into the jawbone, the biocompatible titanium post integrates with natural bone to support a strong, lifelike crown.",
+      "Unlike removable dentures, implants do not slip while speaking or eating, and unlike traditional bridges, they do not require grinding down healthy adjacent teeth.",
+      "At Tattva Dental Care, every implant case is planned carefully with bone and gum evaluation so your restoration feels natural and lasts for years with proper brushing and check-ups."
+    ],
+    highlights: [
+      "Looks, feels, and functions like a natural tooth",
+      "Preserves jawbone health and prevents neighbouring teeth from shifting",
+      "Safe, planned placement under local anaesthesia"
+    ]
   },
   {
     id: 5,
-    title: "Best Invisalign Treatment In Banashankari…",
+    category: "Invisalign",
+    readTime: "4 min read",
+    author: "Dr. Archana Bhat (BDS, MDS)",
+    title: "Clear Aligners & Invisalign Treatment In Banashankari",
     image: invisalignImg,
-    excerpt: "Straighten your teeth discreetly with Invisalign at Tattva Dental Care. Book a consultation with Dr. Archana Bhat today."
+    excerpt: "Straighten your teeth discreetly without metal wires or brackets using custom clear aligners guided by Dr. Archana Bhat.",
+    content: [
+      "Many working professionals and college students put off fixing gaps or crowded teeth because they want to avoid visible metal braces. Clear aligners solve this with nearly invisible, smooth trays custom-moulded to your teeth.",
+      "Because aligners are removable, you can enjoy your favourite foods without restrictions and brush and floss normally throughout your treatment.",
+      "Book a consultation at Tattva Dental Care to check whether clear aligners are the right fit for your bite and smile goals."
+    ],
+    highlights: [
+      "Virtually invisible trays — ideal for professionals and students",
+      "Removable for eating, brushing, and flossing easily",
+      "Smooth, comfortable fit without sharp brackets or wires"
+    ]
   },
   {
     id: 6,
-    title: "Best Root Canal Treatment In Padmanabhanagar…",
+    category: "Root Canal",
+    readTime: "4 min read",
+    author: "Dr. Archana Bhat (BDS, MDS)",
+    title: "Gentle & Painless Root Canal Treatment In Padmanabhanagar",
     image: rootCanalImg,
-    excerpt: "Dr. Archana Bhat combines her deep clinical expertise with a gentle, patient-first approach that puts your comfort first during root canal treatment."
+    excerpt: "Save an infected or aching tooth comfortably. Dr. Archana Bhat combines precision rotary endodontics with a calm, gentle, pain-free approach.",
+    content: [
+      "Deep tooth decay, cracks, or trauma can allow bacteria to reach the soft pulp inside your tooth, causing severe toothache or sensitivity to hot and cold.",
+      "Root canal treatment relieves that pain while saving your natural tooth. Under effective local anaesthesia, the infected pulp is gently cleaned, disinfected with modern rotary instruments, and sealed to prevent reinfection.",
+      "In many cases, root canal therapy can be completed comfortably in minimal sittings, followed by a protective crown so you can chew worry-free."
+    ],
+    highlights: [
+      "Performed under effective local anaesthesia for a pain-free experience",
+      "Saves your natural tooth instead of extracting it",
+      "Step-by-step explanation so nervous patients stay completely relaxed"
+    ]
   },
   {
     id: 7,
-    title: "Painless Dental Treatments for Kids…",
+    category: "Pediatric",
+    readTime: "3 min read",
+    author: "Dr. Archana Bhat (BDS, MDS)",
+    title: "Friendly & Painless Dental Care for Kids",
     image: pediatricDentistryImg,
-    excerpt: "At Tattva Dental Care, we make dental visits fun and comfortable for children. Specialized pediatric dental care in Bangalore."
+    excerpt: "Early positive dental visits build lifelong healthy habits. Discover how we make check-ups comfortable and stress-free for children.",
+    content: [
+      "Baby teeth hold space for permanent teeth and help children chew properly and speak clearly. Early check-ups help spot small cavities or alignment concerns before they ever become painful.",
+      "At Tattva Dental Care, we take time to build trust with young patients using gentle explanations and a calm, welcoming chairside manner — helping children look forward to dental visits without fear.",
+      "Services for kids include preventive check-ups, fluoride protection, pit-and-fissure sealants, and gentle tooth-coloured fillings."
+    ],
+    highlights: [
+      "Calm, kid-friendly approach that reduces dental anxiety",
+      "Preventive sealants and fluoride care to stop cavities early",
+      "Practical brushing and diet guidance for parents"
+    ]
   },
   {
     id: 8,
-    title: "Painless Dentistry In Padmanabhanagar…",
+    category: "Laser",
+    readTime: "4 min read",
+    author: "Dr. Archana Bhat (BDS, MDS)",
+    title: "Modern Painless Laser Dentistry In Padmanabhanagar",
     image: laserTherapyImg,
-    excerpt: "Experience truly painless dentistry at Tattva Dental Care using the latest laser technology and sedation techniques."
+    excerpt: "Experience gentler gum treatments and faster healing at Tattva Dental Care using modern dental laser technology.",
+    content: [
+      "Modern dental lasers allow precise treatment of gum infections, deep periodontal pockets, and minor soft-tissue procedures with minimal bleeding and significantly less post-treatment discomfort.",
+      "Because laser energy gently disinfects as it works, many gum procedures heal faster and often require little to no sutures.",
+      "If you notice bleeding gums, persistent bad breath, or gum swelling, an early laser and scaling evaluation can help protect your gums and supporting bone."
+    ],
+    highlights: [
+      "Minimally invasive gum therapy with faster recovery",
+      "Reduced bleeding, swelling, and chairside discomfort",
+      "Effective bacterial reduction for healthier gums"
+    ]
   }
 ];
 
